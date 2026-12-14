@@ -22,7 +22,7 @@ Visit [lunar.tie.pub](https://lunar.tie.pub) to view today's traditional Chinese
 - **Language**: TypeScript (ES2024 target)
 - **Core Library**: [lunar-javascript](https://github.com/6tail/lunar-javascript) - Lunar calendar calculations
 - **Testing**: Vitest with Cloudflare Workers pool
-- **Deployment**: Wrangler CLI
+- **Development & Deployment**: Cloudflare CLI (`cf`) with Vite
 
 ## Installation
 
@@ -66,19 +66,20 @@ lunar-calendar/
 ├── src/
 │   └── index.ts          # Main Worker entry point
 ├── test/                  # Vitest test files
-├── wrangler.jsonc         # Cloudflare Workers configuration
+├── cloudflare.config.ts   # Typed Cloudflare Worker configuration
+├── vite.config.ts         # Vite and Cloudflare development configuration
 └── package.json           # Dependencies and scripts
 ```
 
 ## Configuration
 
-Key configuration in `wrangler.jsonc`:
+Key configuration in `cloudflare.config.ts`:
 - **Compatibility Date**: 2026-02-10
 - **Route**: `lunar.tie.pub/*`
 - **Node.js Compatibility**: Enabled via `nodejs_compat` flag
 - **Observability**: Enabled for monitoring
 
-After modifying `wrangler.jsonc`, regenerate TypeScript types:
+After modifying `cloudflare.config.ts`, regenerate TypeScript types:
 
 ```bash
 npm run cf-typegen

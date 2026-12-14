@@ -5,9 +5,5 @@ export default defineConfig({
 	test: {
 		pool: 'workers',
 	},
-	plugins: [
-		cloudflareTest({
-			wrangler: { configPath: './wrangler.jsonc' },
-		}),
-	],
+	plugins: [cloudflareTest({ config: true })],
 });
